@@ -1,4 +1,28 @@
+
+/** Leva 3: paginas com versao em /en/. As bandeiras navegam entre a versao PT e /en/. */
+var EN_VERSION_PAGES = ["index.html", "content.html", "tech.html", "bio.html", "imprensa.html",
+    "pesadelo-colonial.html", "esculturas-quanticas.html", "earth-affection.html", "tecno-tarot.html",
+    "entrecodigos.html", "sopa-primordial.html", "memorias-corrompidas.html", "corpo-orquestra.html"];
+function enSwitchTarget(wantEnglish) {
+    var path = location.pathname;
+    var inEn = /\/en\/(?:index\.html)?$|\/en\/[^\/]+\.html$/.test(path);
+    var file = path.split("/").pop();
+    if (!file || file === "en") file = "index.html";
+    if (EN_VERSION_PAGES.indexOf(file) === -1) return null;
+    var prefix = "";
+    if (/^\/SiteRangel(\/|$)/i.test(path)) prefix = "/SiteRangel";
+    if (wantEnglish && !inEn) return prefix + "/en/" + (file === "index.html" ? "" : file);
+    if (!wantEnglish && inEn) return prefix + "/" + (file === "index.html" ? "" : file);
+    return null;
+}
+
 function selectPT(reload) {
+    var ptTarget = (reload === undefined) ? enSwitchTarget(false) : null;
+    if (ptTarget) {
+        try { localStorage.setItem("currentLanguage", "pt-BR"); } catch (e) {}
+        location.href = ptTarget + location.search.replace(/[?&]lang=[^&]*/i, "").replace(/^&/, "?") + location.hash;
+        return;
+    }
     document.documentElement.lang = 'pt-BR';
     $('[lang="en"]').hide();
     $('[lang="pt-BR"]').show();
@@ -10,6 +34,12 @@ function selectPT(reload) {
     if (reload) location.reload();
 }
 function selectEN(reload) {
+    var enTarget = (reload === undefined) ? enSwitchTarget(true) : null;
+    if (enTarget) {
+        try { localStorage.setItem("currentLanguage", "en"); } catch (e) {}
+        location.href = enTarget + location.search.replace(/[?&]lang=[^&]*/i, "").replace(/^&/, "?") + location.hash;
+        return;
+    }
     document.documentElement.lang = 'en';
     $('[lang="pt-BR"]').hide();
     $('[lang="en"]').show();

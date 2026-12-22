@@ -1,0 +1,425 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<base href="../">
+<script>try{localStorage.setItem("currentLanguage","en");}catch(e){}</script>
+<meta charset="utf-8" />
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link rel="stylesheet" href="assets/css/main.css" />
+<link rel="stylesheet" href="assets/css/yt-facade.css" />
+<style>
+/* This page only: match description + method type; tighter method paragraphs */
+.eq-page .text-capsule p,
+.eq-page .text-capsule h5 {
+	font-size: 1em;
+	font-weight: 300;
+	color: #ddd;
+	line-height: 1.75em;
+}
+.eq-page .eq-method p {
+	margin: 0;
+}
+.eq-page .eq-method p + p {
+	margin-top: 0.5em;
+}
+.eq-page .eq-method-title {
+	font-size: 0.95em;
+	font-weight: 400;
+	color: #ddd;
+	line-height: 1.5em;
+	margin: 0 0 0.35em;
+}
+</style>
+<script src="assets/js/analytics.js" defer></script>
+<title>Quantum Sculptures (Esculturas Quânticas) | Alexandre Rangel</title>
+<meta name="description" content="Quantum Sculptures (Esculturas Quânticas): computational work by Alexandre Rangel that generates forms in real time, inspired by the link between particles." />
+<meta name="author" content="Alexandre Rangel" />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://alexandrerangel.art.br/en/esculturas-quanticas.html" />
+<!-- hreflang:start -->
+<link rel="alternate" hreflang="pt-BR" href="https://alexandrerangel.art.br/esculturas-quanticas.html" />
+<link rel="alternate" hreflang="en" href="https://alexandrerangel.art.br/en/esculturas-quanticas.html" />
+<link rel="alternate" hreflang="x-default" href="https://alexandrerangel.art.br/esculturas-quanticas.html" />
+<!-- hreflang:end -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Alexandre Rangel" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:title" content="Quantum Sculptures (Esculturas Quânticas) | Alexandre Rangel" />
+<meta property="og:description" content="Quantum Sculptures (Esculturas Quânticas): computational work by Alexandre Rangel that generates forms in real time, inspired by the link between particles." />
+<meta property="og:url" content="https://alexandrerangel.art.br/en/esculturas-quanticas.html" />
+<meta property="og:image" content="https://alexandrerangel.art.br/imagens/og/esculturas-quanticas.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Quantum Sculptures (Esculturas Quânticas) | Alexandre Rangel" />
+<meta name="twitter:description" content="Quantum Sculptures (Esculturas Quânticas): computational work by Alexandre Rangel that generates forms in real time, inspired by the link between particles." />
+<meta name="twitter:image" content="https://alexandrerangel.art.br/imagens/og/esculturas-quanticas.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alexandrerangel.art.br/#person","name":"Alexandre Rangel","alternateName":"VJ Xorume","url":"https://alexandrerangel.art.br/","image":"https://alexandrerangel.art.br/imagens/AlexandreRangel-256.jpg","jobTitle":"Artista computacional, pesquisador e desenvolvedor de software","description":"Artista multimídia radicado em Brasília, doutor em Arte e Tecnologia pela UnB e criador do Quase-Cinema.","alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade de Brasília (UnB)"},"knowsAbout":["arte computacional","arte eletrônica","NFT","videoarte","software art","desenvolvimento de software","P&D","pesquisa e desenvolvimento","programação de software multimídia","videomapping","projeção multimídia","poesia visual","música experimental"],"sameAs":["https://www.instagram.com/quasecinema/","https://www.youtube.com/@quasecinemalab","https://objkt.com/profile/tz1SvPd1aUYZSkr22JTdRzUEGMb6ZjoPEXTz/created","https://www.fxhash.xyz/u/AlexandreRangel"]},{"@type":"WebSite","@id":"https://alexandrerangel.art.br/#website","url":"https://alexandrerangel.art.br/","name":"Alexandre Rangel","inLanguage":["pt-BR","en"],"publisher":{"@id":"https://alexandrerangel.art.br/#person"}},{"@type":"VisualArtwork","@id":"https://alexandrerangel.art.br/esculturas-quanticas.html#artwork","url":"https://alexandrerangel.art.br/en/esculturas-quanticas.html","name":"Esculturas Quânticas","description":"Esculturas Quânticas: obra computacional de Alexandre Rangel que gera formas únicas em tempo real, inspirada na ligação entre partículas.","creator":{"@id":"https://alexandrerangel.art.br/#person"},"image":"https://alexandrerangel.art.br/imagens/posters/1JT65GiHkOU.jpg","inLanguage":["pt-BR","en"],"isPartOf":{"@id":"https://alexandrerangel.art.br/#website"}}]}</script>
+</head>
+
+<body class="no-sidebar is-preload eq-page">
+<noscript><div id="js-fallback-nav" style="position:relative;z-index:2;padding:.75rem 1rem;background:#0f1114;border-bottom:1px solid #2a2a2a;color:#ddd;font-size:.9rem"><a href="index.html" style="color:#7cf2b0">Início</a> · <a href="content.html" style="color:#7cf2b0">Catálogo</a> · <a href="bio.html" style="color:#7cf2b0">Quem</a> · <a href="tech.html" style="color:#7cf2b0">Tecnologias</a> · <a href="cursos.html" style="color:#7cf2b0">Cursos</a><span style="color:#888"> — ative o JavaScript para o menu completo.</span></div></noscript>
+	<div id="page-wrapper">
+	<canvas id="rangel_background"></canvas>
+	<div id="include-header"></div>
+<!-- Tags -->
+<!-- <i>&nbsp;
+  &nbsp;&nbsp;<a href="content.html?tag=interactivity">#interactivity</a>
+  &nbsp;&nbsp;<a href="content.html?tag=music">#music</a>
+  &nbsp;&nbsp;<a href="content.html?tag=blender3D">#blender3D</a>
+</i> -->
+<div class="wrapper">
+<div class="container" id="main">
+
+
+<!-- Content -->
+
+<h1><span lang="pt-BR">esculturas quânticas</span><span lang="en">quantum sculptures</span></h1>
+<i>Alexandre Rangel</i>
+<br><br>
+
+<h5 lang="pt-BR">
+  Obra interativa que explora possibilidades infinitas de interação entre o corpo humano e a matéria escultórica virtual.
+  <br>
+  Esta peça convida o público a imergir em um sistema dinâmico onde os movimentos do corpo tornam-se tanto entrada quanto catalisador para transformações contínuas. Cada gesto, postura ou presença ativa uma cascata de respostas visuais e sonoras, formando uma escultura viva e em constante mutação, que só existe no instante da interação. A instalação não se configura como um objeto fixo, mas como um campo relacional — sensível, reativo e contingente.
+  <br>
+  As formas geradas pelo sistema dialogam estética e conceitualmente com a teoria dos campos quânticos, que postula que partículas não ocupam posições fixas, mas emergem como possibilidades moldadas por campos de energia e pela observação. Nesse sentido, a presença do espectador — o simples ato de olhar, mover-se ou interagir — torna-se um fator determinante na configuração do ambiente virtual.
+  <br>
+  O que se revela não é uma obra estática, mas uma ecologia mutável de som e imagem, profundamente dependente da presença, da proximidade e do gesto. Isso aponta para um interesse maior na dissolução das fronteiras entre observador e sistema, sujeito e objeto, material e imaterial. A instalação opera como um espelho — não da aparência, mas da influência: revelando como ações sutis geram ondas de transformação no espaço virtual e sonoro.
+  Ao referenciar teorias da física e, ao mesmo tempo, ancorar a experiência na interação corporal, a obra busca colapsar a distância entre tecnologia e intuição, ciência e sensorialidade — oferecendo um espaço onde o efêmero se torna tangível e a percepção se transforma em forma.
+</h5>
+<h5 lang="en">Interactive work exploring infinite possibilities of interaction between the human body and virtual sculptural matter.
+  <br>
+  This piece invites participants to immerse themselves in a dynamic system where body movements become both input and catalyst for continuous transformation. Each gesture, posture, or presence activates a cascade of visual and sonic responses, forming a living, evolving sculpture that exists only in the moment of interaction. The installation is not a static object but a relational field—sensitive, reactive, and contingent.
+  <br>
+  The forms generated by the system are rooted in an aesthetic and conceptual dialogue with quantum field theory, which postulates that particles do not occupy fixed positions, but emerge as possibilities shaped by energy fields and observation. In this sense, the presence of the viewer—their very act of looking, moving, or engaging—becomes a determining factor in the configuration of the virtual environment.
+  <br>
+  What emerges is not a fixed artwork, but a mutable ecology of sound and image, deeply dependent on presence, proximity, and gesture. This speaks to a broader interest in the dissolution of boundaries between observer and system, subject and object, material and immaterial. The installation operates like a mirror, not of appearance, but of influence: revealing how subtle actions generate waves of transformation in both virtual space and sound.
+  By referencing theories from physics while grounding the experience in embodied interaction, the work seeks to collapse the distance between technology and intuition, science and sensoriality—offering a space where the ephemeral becomes tangible, and perception becomes form.
+</h5>
+
+<div class="text-capsule eq-method">
+  <div lang="pt-BR">
+    <h4 class="eq-method-title">Método</h4>
+    <p>Sobre o conceito e a metodologia desta obra: Esculturas Quânticas é uma programação computacional que se inspira na possibilidade quântica de ligação entre partículas distantes. Aqui, essa ligação é a metáfora da conexão entre o espectador e a obra, ou seja, o algoritmo que gera continuamente formas únicas. Dependendo da hora e do dia em que alguém vê a obra, acontece um encontro diferente com ela.</p>
+    <p>Por ser uma obra computacional rodando em tempo real, ela tem uma série de variáveis animadas como ondas senoidais desalinhadas, com frequências, tamanhos e amplitudes diferentes. Para que uma mesma configuração dessas variáveis, que geram a geometria, se repita, seriam necessárias centenas ou até milhares de anos de execução do programa. Por isso cada momento de encontro é único, e cada pessoa tem um encontro muito pessoal com a obra. Daí vem o conceito de escultura quântica.</p>
+    <p>Tecnicamente, a obra foi realizada primeiro no ambiente interativo do Blender 3D, com conexões em Python e OSC. A versão mais recente foi desenvolvida no <a href="https://cables.gl">cables.gl</a>, um sistema de programação visual baseado em nós e JavaScript.</p>
+  </div>
+  <div lang="en">
+    <h4 class="eq-method-title">Method</h4>
+    <p>On the concept and methodology of this work: Quantum Sculptures is a computational program inspired by the quantum possibility of a link between distant particles. Here that link is a metaphor for the connection between the viewer and the work, that is, the algorithm that continuously generates unique forms. Depending on the hour and the day someone sees it, there is a different encounter with the work.</p>
+    <p>As a computational work running in real time, it has a set of animated variables moving like sine waves out of phase, with different frequencies, sizes and amplitudes. For one configuration of these variables, which generate the geometry, to repeat, the program would have to run for hundreds or even thousands of years. So each moment of encounter is unique, and each person has a very personal encounter with the work. Hence the concept of quantum sculpture.</p>
+    <p>Technically, the work was first realized in the interactive environment of Blender 3D, with Python and OSC connections. Its most recent version is developed in <a href="https://cables.gl">cables.gl</a>, a visual programming system based on nodes and JavaScript.</p>
+  </div>
+</div>
+
+<br><br>
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="1JT65GiHkOU" data-yt-title="Centro Cultural FIESP">
+          <img src="imagens/posters/1JT65GiHkOU.jpg" width="1280" height="720" alt="Centro Cultural FIESP">
+          <button type="button" class="yt-facade-play" aria-label="Play Centro Cultural FIESP">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div lang="pt-BR" class="col-6 col-12-narrower">
+    <h3>Centro Cultural FIESP</h3>
+    São Paulo, 2022<br>
+  </div>
+  <div lang="en" class="col-6 col-12-narrower">
+    <h3>FIESP Cultural Center</h3>
+    São Paulo, 2022<br>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="Ui79FCXP9Z0" data-yt-title="Brasília Mapping Festival">
+          <img src="imagens/posters/Ui79FCXP9Z0.jpg" width="1280" height="720" alt="Brasília Mapping Festival">
+          <button type="button" class="yt-facade-play" aria-label="Play Brasília Mapping Festival">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div lang="pt-BR" class="col-6 col-12-narrower">
+    <h3>Brasília Mapping Festival</h3>
+    Projeção Museu Nacional da República<br>
+    Brasília, 2019<br>
+  </div>
+  <div lang="en" class="col-6 col-12-narrower">
+    <h3>Brasília Mapping Festival</h3>
+    National Museum of the Republic<br>
+    Brasília, 2019<br>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="BDOonLmPKro" data-yt-title="TokenNation / NFT Brasil">
+          <img src="imagens/posters/BDOonLmPKro.jpg" width="1280" height="720" alt="TokenNation / NFT Brasil">
+          <button type="button" class="yt-facade-play" aria-label="Play TokenNation / NFT Brasil">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <h3>TokenNation / NFT Brasil</h3>
+    Bienal de São Paulo, 2025<br>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="bY0-S_YKTsE" data-yt-title="LLUM BCN - Festival D&#x27;Arts Lumíniques">
+          <img src="imagens/posters/bY0-S_YKTsE.jpg" width="1280" height="720" alt="LLUM BCN - Festival D&#x27;Arts Lumíniques">
+          <button type="button" class="yt-facade-play" aria-label="Play LLUM BCN - Festival D&#x27;Arts Lumíniques">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <h3>LLUM BCN - Festival D'Arts Lumíniques</h3>
+    Barcelona, 2020<br>
+    <br>
+    <a href="https://www.barcelona.cat/llumbcn/en/">https://www.barcelona.cat/llumbcn/en/</a>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="rttBfMjQ5cc" data-yt-title="LLUM BCN - Festival D&#x27;Arts Lumíniques">
+          <img src="imagens/posters/rttBfMjQ5cc.jpg" width="1280" height="720" alt="LLUM BCN - Festival D&#x27;Arts Lumíniques">
+          <button type="button" class="yt-facade-play" aria-label="Play LLUM BCN - Festival D&#x27;Arts Lumíniques">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+      <div class="yt-facade" data-yt-id="81cbFzjubpQ" data-yt-title="esculturas quânticas">
+        <img src="imagens/posters/81cbFzjubpQ.jpg" width="1280" height="720" alt="esculturas quânticas">
+        <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+          <span class="yt-facade-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="pXbrIuJmJng" data-yt-title="esculturas quânticas">
+          <img src="imagens/posters/pXbrIuJmJng.jpg" width="1280" height="720" alt="esculturas quânticas">
+          <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+      <div class="yt-facade" data-yt-id="WvjpK8T6AAk" data-yt-title="esculturas quânticas">
+        <img src="imagens/posters/WvjpK8T6AAk.jpg" width="1280" height="720" alt="esculturas quânticas">
+        <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+          <span class="yt-facade-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="1lP6zTlJFk0" data-yt-title="esculturas quânticas">
+          <img src="imagens/posters/1lP6zTlJFk0.jpg" width="1280" height="720" alt="esculturas quânticas">
+          <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+      <div class="yt-facade" data-yt-id="dPn9g-7xjkM" data-yt-title="esculturas quânticas">
+        <img src="imagens/posters/dPn9g-7xjkM.jpg" width="1280" height="720" alt="esculturas quânticas">
+        <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+          <span class="yt-facade-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+  </div>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="RQ9kHKbKPyM" data-yt-title="esculturas quânticas">
+          <img src="imagens/posters/RQ9kHKbKPyM.jpg" width="1280" height="720" alt="esculturas quânticas">
+          <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+      <div class="yt-facade" data-yt-id="Djn7jqXcZbU" data-yt-title="esculturas quânticas">
+        <img src="imagens/posters/Djn7jqXcZbU.jpg" width="1280" height="720" alt="esculturas quânticas">
+        <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+          <span class="yt-facade-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+  </div>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="dZ3YjvV8tRA" data-yt-title="esculturas quânticas">
+          <img src="imagens/posters/dZ3YjvV8tRA.jpg" width="1280" height="720" alt="esculturas quânticas">
+          <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+      <div class="yt-facade" data-yt-id="kZH5G1djNZA" data-yt-title="esculturas quânticas">
+        <img src="imagens/posters/kZH5G1djNZA.jpg" width="1280" height="720" alt="esculturas quânticas">
+        <button type="button" class="yt-facade-play" aria-label="Play esculturas quânticas">
+          <span class="yt-facade-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+  </div>
+  </div>
+</div>
+<br><br>
+<!-- ///////////////////////////////////////////////////////////////// -->
+
+
+
+<!-- ///////////////////////////////////////////////////////////////// -->
+<!--
+<div class="row">
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+        <div class="yt-facade" data-yt-id="eooQpuquhTI" data-yt-title="Coleção Quantum Sculptures no OpenSea">
+          <img src="imagens/posters/eooQpuquhTI.jpg" width="1280" height="720" alt="Coleção Quantum Sculptures no OpenSea">
+          <button type="button" class="yt-facade-play" aria-label="Play Coleção Quantum Sculptures no OpenSea">
+            <span class="yt-facade-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <div class="col-6 col-12-narrower">
+    <div class="player">
+      <div class="yt-facade" data-yt-id="ajxo1qKN3c4" data-yt-title="Coleção Quantum Sculptures no OpenSea">
+        <img src="imagens/posters/ajxo1qKN3c4.jpg" width="1280" height="720" alt="Coleção Quantum Sculptures no OpenSea">
+        <button type="button" class="yt-facade-play" aria-label="Play Coleção Quantum Sculptures no OpenSea">
+          <span class="yt-facade-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<br><br>
+<br>
+<h3 lang="pt-BR">Coleção Quantum Sculptures no OpenSea</h3>
+<h3 lang="en">Quantum Sculptures collection at OpenSea</h3>
+<a href="https://opensea.io/collection/quantum-sculptures">https://opensea.io/collection/quantum-sculptures  >></a><br>
+<br>
+-->
+<!-- ///////////////////////////////////////////////////////////////// -->
+ 
+
+
+<!-- Ficha técnica / Technical specifications (Leva 3) -->
+<section class="obra-ficha" aria-labelledby="ficha-esculturas-quanticas">
+  <h2 id="ficha-esculturas-quanticas"><span lang="pt-BR">Ficha técnica</span><span lang="en">Technical specifications</span></h2>
+  <dl class="ficha-lista">
+    <div class="ficha-item"><dt><span lang="pt-BR">Formato</span><span lang="en">Format</span></dt><dd><span lang="pt-BR">Obra / instalação interativa</span><span lang="en">Interactive work / installation</span></dd></div>
+    <div class="ficha-item"><dt><span lang="pt-BR">Tecnologia</span><span lang="en">Technology</span></dt><dd><span lang="pt-BR">Primeira versão no Blender 3D, com conexões em Python e OSC; versão mais recente em cables.gl</span><span lang="en">First version in Blender 3D, with Python and OSC connections; most recent version in cables.gl</span></dd></div>
+    <div class="ficha-item"><dt><span lang="pt-BR">Créditos</span><span lang="en">Credits</span></dt><dd><span lang="pt-BR">Alexandre Rangel</span><span lang="en">Alexandre Rangel</span></dd></div>
+  </dl>
+  <h2><span lang="pt-BR">Exibições</span><span lang="en">Exhibitions</span></h2>
+  <ul class="ficha-exibicoes">
+    <li><span lang="pt-BR">Centro Cultural FIESP, São Paulo, 2022</span><span lang="en">FIESP Cultural Center, São Paulo, 2022</span></li>
+    <li><span lang="pt-BR">Brasília Mapping Festival, projeção no Museu Nacional da República, Brasília, 2019</span><span lang="en">Brasília Mapping Festival, projection at the National Museum of the Republic, Brasília, 2019</span></li>
+    <li><span lang="pt-BR">TokenNation / NFT Brasil, Bienal de São Paulo, 2025</span><span lang="en">TokenNation / NFT Brasil, São Paulo Biennial, 2025</span></li>
+    <li><span lang="pt-BR">LLUM BCN – Festival d’Arts Lumíniques, Barcelona, 2020</span><span lang="en">LLUM BCN – Festival d’Arts Lumíniques, Barcelona, 2020</span></li>
+  </ul>
+</section>
+
+<div id="include-footer"></div>
+
+<!-- Scripts -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/jquery.dropotron.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/hydra-synth.js"></script> 
+<script src="background-hydra.js" defer></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main2.js"></script>
+<script src="assets/js/yt-facade.js"></script>
+<script>
+  $("#include-header").load("header.html");
+  $("#include-footer").load("footer.html");
+</script>
+
+
+</body>
+</html>

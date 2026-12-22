@@ -3642,3 +3642,43 @@ span.emoji {
 
 #obras-selecionadas[hidden],
 .catalog-full-title[hidden] { display: none !important; }
+
+/* ===== Leva 3: Ficha técnica e Exibições nas obras selecionadas ===== */
+.obra-ficha {
+	position: relative;
+	z-index: 1;
+	margin: 2em 0 2.5em;
+	padding: 1.1em 1.4em 1.2em;
+	border-radius: var(--card-capsule-radius, 10px);
+	background: var(--card-capsule-bg, rgba(200, 200, 200, 0.25));
+	text-align: left;
+}
+.obra-ficha h2 {
+	color: #7cf2b0;
+	border: 0;
+	padding: 0;
+	margin: 0 0 0.6em;
+	font-size: 1.35em;
+}
+.obra-ficha h2 + .ficha-lista + h2 { margin-top: 1.2em; }
+.obra-ficha .ficha-lista { margin: 0; }
+.obra-ficha .ficha-item {
+	display: flex;
+	gap: 0.4em 1.2em;
+	padding: 0.4em 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.obra-ficha .ficha-item:first-child { border-top: 0; }
+.obra-ficha dt {
+	flex: 0 0 11em;
+	font-weight: 600;
+	color: #7cf2b0;
+}
+.obra-ficha dd { flex: 1 1 auto; margin: 0; line-height: 1.5; }
+.obra-ficha .ficha-exibicoes { margin: 0; padding-left: 1.2em; line-height: 1.6; }
+.obra-ficha .ficha-exibicoes li { margin: 0.2em 0; }
+@media screen and (max-width: 600px) {
+	.obra-ficha { padding: 0.9em 1em; }
+	.obra-ficha .ficha-item { flex-direction: column; gap: 0.1em; }
+	.obra-ficha dt { flex-basis: auto; }
+}
