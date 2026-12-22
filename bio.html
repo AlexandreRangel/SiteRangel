@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
+<link rel="icon" href="favicon.ico" sizes="any">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/yt-facade.css" />
@@ -41,6 +42,14 @@
 <!-- Content -->
 
 <h1>Alexandre Rangel</h1><br>
+
+<section class="bio-curta" aria-labelledby="bio-curta-titulo">
+  <h2 id="bio-curta-titulo"><span lang="pt-BR">Bio curta</span><span lang="en">Short bio</span></h2>
+  <p lang="pt-BR" class="bio-curta-text">Alexandre Rangel é artista multimídia, pesquisador e desenvolvedor de software, doutor em Arte e Tecnologia pela UnB (2019). Cria o software com que faz suas obras: instalações, projeções monumentais e performances entre código, imagem e organismos vivos. É criador do software livre Quase-Cinema. Expôs no Itaú Cultural, no Centro Cultural FIESP, nos CCBBs do Rio de Janeiro e de São Paulo e no Museu Nacional da República.</p>
+  <p lang="en" class="bio-curta-text">Alexandre Rangel is a Brasília-based multimedia artist, researcher and software developer, with a PhD in Art and Technology from UnB (2019). He builds the software behind his art: installations, monumental projections and performances across code, image and living organisms. He created the free software Quase-Cinema. He has exhibited at Itaú Cultural, Centro Cultural FIESP, CCBB Rio de Janeiro and São Paulo, and Museu Nacional da República.</p>
+  <button type="button" class="bio-copy" onclick="copyShortBio(this)"><span lang="pt-BR">Copiar bio</span><span lang="en">Copy bio</span></button><span class="bio-copy-status" aria-live="polite"></span>
+</section>
+
 
 
 <!-- ///////////////////////////////////////////////////////////////////// -->
@@ -242,6 +251,24 @@
 <script>
   $("#include-header").load("header.html");
   $("#include-footer").load("footer.html");
+</script>
+
+<script>
+function copyShortBio(btn) {
+  var box = btn.closest('.bio-curta');
+  var en = document.documentElement.lang === 'en';
+  var p = box.querySelector('.bio-curta-text[lang="' + (en ? 'en' : 'pt-BR') + '"]');
+  var text = p ? p.textContent.trim() : '';
+  var status = box.querySelector('.bio-copy-status');
+  function done(ok) { if (status) { status.textContent = ok ? (en ? 'Copied' : 'Copiado') : ''; setTimeout(function(){ status.textContent = ''; }, 2500); } }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); done(ok);
+  }
+}
 </script>
 
 </body>

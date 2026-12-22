@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
+<link rel="icon" href="favicon.ico" sizes="any">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <link rel="stylesheet" href="assets/css/main.css" />
@@ -29,7 +30,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://alexandrerangel.art.br/#person","name":"Alexandre Rangel","alternateName":"VJ Xorume","url":"https://alexandrerangel.art.br/","image":"https://alexandrerangel.art.br/imagens/AlexandreRangel-256.jpg","jobTitle":"Artista computacional, pesquisador e desenvolvedor de software","description":"Artista multimídia radicado em Brasília, doutor em Arte e Tecnologia pela UnB e criador do Quase-Cinema.","alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade de Brasília (UnB)"},"knowsAbout":["arte computacional","live coding","videomapping","videoarte","instalação interativa","arte eletrônica","NFT","software art","desenvolvimento de software","P&D","pesquisa e desenvolvimento","programação de software multimídia","projeção multimídia","poesia visual","música experimental"],"sameAs":["https://www.instagram.com/quasecinema/","https://www.youtube.com/@quasecinemalab","https://objkt.com/profile/tz1SvPd1aUYZSkr22JTdRzUEGMb6ZjoPEXTz/created","https://www.fxhash.xyz/u/AlexandreRangel","https://quasecinema.org"]},{"@type":"WebSite","@id":"https://alexandrerangel.art.br/#website","url":"https://alexandrerangel.art.br/","name":"Alexandre Rangel","inLanguage":["pt-BR","en"],"publisher":{"@id":"https://alexandrerangel.art.br/#person"}},{"@type":"ProfilePage","@id":"https://alexandrerangel.art.br/#page","url":"https://alexandrerangel.art.br/","name":"Alexandre Rangel | arte computacional, videoarte e software art","description":"Portfólio de Alexandre Rangel, artista computacional em Brasília: arte computacional, videoarte, software art, videomapping e música experimental.","inLanguage":["pt-BR","en"],"isPartOf":{"@id":"https://alexandrerangel.art.br/#website"},"about":{"@id":"https://alexandrerangel.art.br/#person"},"mainEntity":{"@id":"https://alexandrerangel.art.br/#person"}}]}</script>
 </head>
 
-<body class="no-sidebar is-preload">
+<body class="no-sidebar is-preload homepage">
 <noscript><div id="js-fallback-nav" style="position:relative;z-index:2;padding:.75rem 1rem;background:#0f1114;border-bottom:1px solid #2a2a2a;color:#ddd;font-size:.9rem"><a href="index.html" style="color:#7cf2b0">Início</a> · <a href="content.html" style="color:#7cf2b0">Catálogo</a> · <a href="bio.html" style="color:#7cf2b0">Quem</a> · <a href="tech.html" style="color:#7cf2b0">Tecnologias</a> · <a href="cursos.html" style="color:#7cf2b0">Cursos</a> · <a href="tecno-tarot.html" style="color:#7cf2b0">Tecno Tarot</a> · <a href="https://tecnotarot.com/" style="color:#7cf2b0">tecnotarot.com</a><span style="color:#888"> — ative o JavaScript para o menu completo.</span></div></noscript>
 	<canvas id="rangel_background"></canvas>
 	<div id="page-wrapper">
@@ -43,7 +44,7 @@
 <div class="wrapper">
 	<!-- Hero -->
 		<section id="hero" class="container">
-			<header>
+			<header class="hero-name-hidden">
 				<h1>Alexandre Rangel</h1>
 			</header>
 			<h3 lang="pt-BR">Alexandre Rangel cria o software com que faz suas obras: instalações, projeções monumentais e performances entre código, imagem e organismos vivos.</h3>
@@ -89,12 +90,42 @@
 
 </div>
 
+<!-- Tecno Tarot -->
+<div class="wrapper home-highlight-wrapper">
+	<section class="container home-tt" aria-labelledby="home-tt-title">
+		<div class="home-tt-cards" aria-hidden="false">
+			<img src="imagens/tecno-tarot/bauhaus.webp" width="1195" height="2048" alt="Carta do Baralho Bauhaus do Tecno Tarot" decoding="async">
+			<img src="imagens/tecno-tarot/gaia.webp" width="1254" height="2048" alt="A Imperatriz, do baralho Deusas de Gaia do Tecno Tarot" decoding="async">
+			<img src="imagens/tecno-tarot/alien.webp" width="1195" height="2048" alt="Carta do Baralho Alien do Tecno Tarot" decoding="async">
+		</div>
+		<div class="home-tt-text">
+			<h2 id="home-tt-title"><a href="tecno-tarot.html">Tecno Tarot</a></h2>
+			<p lang="pt-BR">Um tarô de artista criado por Alexandre Rangel, com cartas em paralaxe 3D e música ambiente infinita em constante transformação. Lançamento em 1º de janeiro de 2027, para iOS, Android, Mac e Windows.</p>
+			<p lang="en">An artist's tarot created by Alexandre Rangel, with 3D parallax cards and ever-changing infinite ambient music. Launching on January 1st, 2027, for iOS, Android, Mac and Windows.</p>
+			<p class="home-tt-links">
+				<a lang="pt-BR" class="home-tt-cta" href="https://tecnotarot.com/pt-br/">tecnotarot.com</a>
+				<a lang="en" class="home-tt-cta" href="https://tecnotarot.com/">tecnotarot.com</a>
+			</p>
+		</div>
+	</section>
+</div>
+
 
 <!-- Features 2 -->
 <div class="wrapper">
 	<div class="container">
 		<div class="row">
-			<section class="col-6 col-12-narrower feature">
+			<section class="col-4 col-12-narrower feature home-pc">
+				<!-- Pesadelo Colonial -->
+				<div class="player">
+					<a href="pesadelo-colonial.html" class="home-pc-link">
+					  <img src="imagens/posters/j7N4viyOPbw.jpg" width="1280" height="720" alt="Pesadelo Colonial">
+					</a>
+				</div>
+				<p><a href="pesadelo-colonial.html"><span lang="pt-BR">Pesadelo Colonial</span><span lang="en">Colonial Nightmare</span></a><br>
+					<span lang="pt-BR">Itaú Cultural, São Paulo — exposição Entrecódigos</span><span lang="en">Itaú Cultural, São Paulo — Entrecódigos exhibition</span></p>
+			</section>
+			<section class="col-4 col-12-narrower feature">
 				<!-- video  -->
 				<div class="player">
 					<div class="yt-facade" data-yt-id="1JT65GiHkOU" data-yt-title="Esculturas Quânticas — FIESP SP">
@@ -107,7 +138,7 @@
 				<p>Esculturas Quânticas<br>
 					FIESP SP</p>
 			</section>
-			<section class="col-6 col-12-narrower feature">
+			<section class="col-4 col-12-narrower feature">
 				<!-- video  -->
 				<div class="player">
 					<div class="yt-facade" data-yt-id="tw0g5LCtJh4" data-yt-title="Sopa Primordial — Exposição Década dos Oceanos, CCBB RJ / SP">
@@ -126,40 +157,6 @@
 		</div>
 	</div>
 </div>
-
-
-<!-- Features 2 -->
-<div class="wrapper">
-	<div class="container">
-		<div class="row">
-			<section class="col-6 col-12-narrower feature">
-		
-				<!-- video curso de programação criativa-->
-				<div class="player">
-					<div class="yt-facade" data-yt-id="9qNARixE5as" data-yt-title="Curso de animação com programação Hydra">
-					  <img src="imagens/posters/9qNARixE5as.jpg" width="1280" height="720" alt="Curso de animação com programação Hydra">
-					  <button type="button" class="yt-facade-play" aria-label="Play Curso de animação com programação Hydra">
-					    <span class="yt-facade-icon" aria-hidden="true"></span>
-					  </button>
-					</div>
-				</div>
-				<!-- <p><a href="https://www.alexandrerangel.art.br/curso-criatividade-audiovisual.html">Curso de animação com programação Hydra >></a></p> -->
-				<!-- <ul class="actions">
-					<li><a href="#" class="button">Elevate my awareness</a></li>
-				</ul> -->
-
-			</section>
-			<section class="col-6 col-12-narrower feature">
-				<p><a href="https://www.alexandrerangel.art.br/curso-criatividade-audiovisual.html">Curso de animação com programação Hydra >></a></p>
-				
-				<script src="https://gumroad.com/js/gumroad.js"></script>
-				<a class="gumroad-button" href="https://quasecinema.gumroad.com/l/uwkhr">Comprar no</a>
-
-			</section>
-		</div>
-	</div>
-</div>
-
 
 
 <!-- Features 3 -->
