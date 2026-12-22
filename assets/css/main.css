@@ -3446,3 +3446,25 @@ span.emoji {
 	.consent .btn { display: inline-block; width: auto; padding: 0.35rem 0.8rem; font-size: 0.8rem; }
 	.consent .consent-policy { font-size: 0.75rem; }
 }
+
+/* Contato por e-mail (rodape e bio): discreto, quebra sem estourar telas estreitas */
+.footer-contact a, .bio-contact a {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* Bandeiras PT/EN sempre visiveis e clicaveis no celular (bio, catalogo e demais paginas) */
+@media screen and (max-width: 480px) {
+	#nav > ul > li.flags {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		visibility: visible;
+		white-space: nowrap;
+	}
+	#nav > ul > li.flags > a.flag-pt,
+	#nav > ul > li.flags > a.flag-en {
+		visibility: visible;
+		flex: 0 0 auto;
+	}
+}

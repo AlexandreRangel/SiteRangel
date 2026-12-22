@@ -290,34 +290,66 @@ $(document).ready(function() {
         mobilep: [null, "480px"],
     });
 
-    // Play initial animations on page load.
-    $window.on("load", function () {
-        window.setTimeout(function () {
-
-            console.log(localStorage.getItem("currentLanguage"));
-
-            const queryString = window.location.search;
-            const urlParams = new URLSearchParams(queryString);
-            const lang = urlParams.get('lang') ? urlParams.get('lang') : "";
-
-            if (lang) {
-                localStorage.setItem("currentLanguage", lang);
-            }
-
-            if (localStorage.getItem("currentLanguage") == null) {
-                selectPT(false);
-            }
-            else if (localStorage.getItem("currentLanguage") == "pt-BR") {
-                selectPT(false);
-            }
-            else if (localStorage.getItem("currentLanguage") == "en") {
-                selectEN(false);
-            }
-
+    // Idioma inicial + remocao de is-preload.
+    // Robusto contra corrida: roda mesmo se o evento load ja tiver disparado
+    // (paginas leves terminam de carregar antes de main2.js executar) e e
+    // reaplicado quando header.html termina de ser injetado em #include-header
+    // (as bandeiras so existem depois dessa injecao).
+    var initialLanguageApplied = false;
+    function currentStoredLanguage() {
+        var lang = new URLSearchParams(window.location.search).get("lang") || "";
+        if (lang) {
+            localStorage.setItem("currentLanguage", lang.toLowerCase() === "en" ? "en" : lang);
+        }
+        return localStorage.getItem("currentLanguage") === "en" ? "en" : "pt-BR";
+    }
+    function applyInitialLanguage(removePreload) {
+        console.log(localStorage.getItem("currentLanguage"));
+        if (currentStoredLanguage() === "en") {
+            selectEN(false);
+        } else {
+            selectPT(false);
+        }
+        initialLanguageApplied = true;
+        if (removePreload) {
             $body.removeClass("is-preload");
-
+        }
+    }
+    function scheduleInitialLanguage() {
+        window.setTimeout(function () {
+            applyInitialLanguage(true);
         }, 200);
-    });
+    }
+    if (document.readyState === "complete") {
+        scheduleInitialLanguage();
+    } else {
+        $window.on("load", scheduleInitialLanguage);
+    }
+    // Quando o cabecalho for injetado (ou se ja estiver), reaplica o idioma
+    // para marcar exatamente uma bandeira como ativa.
+    (function watchHeaderInjection() {
+        var host = document.getElementById("include-header");
+        if (!host) return;
+        var reapply = function () {
+            if (!host.querySelector(".flag-pt")) return;
+            if (initialLanguageApplied) {
+                applyInitialLanguage(!$body.hasClass("is-preload"));
+            }
+        };
+        if (host.querySelector(".flag-pt")) reapply();
+        var observer = new MutationObserver(function () {
+            if (host.querySelector(".flag-pt")) {
+                observer.disconnect();
+                // pequeno atraso para nao competir com o agendamento inicial
+                window.setTimeout(function () {
+                    if (initialLanguageApplied) {
+                        applyInitialLanguage(!$body.hasClass("is-preload"));
+                    }
+                }, 0);
+            }
+        });
+        observer.observe(host, { childList: true, subtree: true });
+    })();
 
     // Dropdowns.
     $("#nav > ul").dropotron({
